@@ -1,0 +1,71 @@
+
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>水回りトラブル診断</title>
+  <style>
+    body { font-family: sans-serif; margin: 20px; }
+    .question { margin-bottom: 20px; }
+    button { margin: 5px; padding: 10px; }
+  </style>
+</head>
+<body>
+  <h1>水回りトラブル診断</h1>
+  <div id="app"></div>
+
+  <script>
+    const questions = {
+      start: {
+        text: "水漏れですか？それとも詰まりですか？",
+        options: [
+          { text: "水漏れ", next: "leak" },
+          { text: "詰まり", next: "clog" }
+        ]
+      },
+      leak: {
+        text: "水が止まらない状態ですか？",
+        options: [
+          { text: "はい", next: "leak_valve" },
+          { text: "いいえ", next: "end" }
+        ]
+      },
+      leak_valve: {
+        text: "元栓を閉めて修理業者へ連絡してください。",
+        options: []
+      },
+      clog: {
+        text: "水が全く流れませんか？",
+        options: [
+          { text: "はい", next: "clog_plunger" },
+          { text: "いいえ", next: "end" }
+        ]
+      },
+      clog_plunger: {
+        text: "ラバーカップで解消できる可能性があります。",
+        options: []
+      },
+      end: {
+        text: "詳細な状況を記録して管理会社へ相談してください。",
+        options: []
+      }
+    };
+
+    const app = document.getElementById("app");
+
+    function renderQuestion(key) {
+      const q = questions[key];
+      app.innerHTML = `<div class="question"><p>${q.text}</p></div>`;
+      q.options.forEach(opt => {
+        const btn = document.createElement("button");
+        btn.textContent = opt.text;
+        btn.onclick = () => renderQuestion(opt.next);
+        app.appendChild(btn);
+      });
+    }
+
+    renderQuestion("start");
+  </script>
+</body>
+</html>
