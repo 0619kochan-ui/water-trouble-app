@@ -1,0 +1,92 @@
+
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>水回りトラブル受付</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      padding: 20px;
+      background: #f4f8fb;
+      color: #333;
+    }
+    header {
+      text-align: center;
+      padding: 10px;
+      background: #0077cc;
+      color: white;
+      border-radius: 5px;
+    }
+    h1 {
+      margin: 0;
+      font-size: 1.5em;
+    }
+    .container {
+      margin-top: 20px;
+      background: white;
+      padding: 20px;
+      border-radius: 8px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+    }
+    label {
+      display: block;
+      margin-top: 15px;
+      font-weight: bold;
+    }
+    input, textarea, select, button {
+      width: 100%;
+      padding: 10px;
+      margin-top: 5px;
+      border-radius: 5px;
+      border: 1px solid #ccc;
+      font-size: 1em;
+    }
+    button {
+      background: #0077cc;
+      color: white;
+      font-weight: bold;
+      border: none;
+      cursor: pointer;
+    }
+    button:hover {
+      background: #005fa3;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>水回りトラブル受付フォーム</h1>
+    <p>ご自宅の水回りでお困りの方はこちらから</p>
+  </header>
+
+  <div class="container">
+    <form>
+      <label for="name">お名前</label>
+      <input type="text" id="name" name="name" placeholder="例: 山田 太郎">
+
+      <label for="address">ご住所</label>
+      <input type="text" id="address" name="address" placeholder="例: 福岡市中央区〇〇">
+
+      <label for="trouble">トラブル内容</label>
+      <select id="trouble" name="trouble">
+        <option value="">選択してください</option>
+        <option value="toilet">トイレが詰まった</option>
+        <option value="kitchen">キッチンの水漏れ</option>
+        <option value="bath">お風呂のお湯が出ない</option>
+        <option value="other">その他</option>
+      </select>
+
+      <label for="details">詳細</label>
+      <textarea id="details" name="details" rows="4" placeholder="状況をできるだけ詳しく入力してください"></textarea>
+
+      <label for="phone">電話番号</label>
+      <input type="tel" id="phone" name="phone" placeholder="例: 090-1234-5678">
+
+      <button type="submit">送信する</button>
+    </form>
+  </div>
+</body>
+</html>
